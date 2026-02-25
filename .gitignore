@@ -1,0 +1,17 @@
+.vscode/
+.idea/
+*.iml
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.env
+.DS_Store
+venv/
+env/
+*.egg-info/
+dist/
+build/
+*.egg
+smart_manufacturing_efficiency_prediction.egg-info/
+logs/

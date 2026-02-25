@@ -1,0 +1,365 @@
+/* ============================================
+   Smart Manufacturing Efficiency Prediction
+   Theme: Industrial Precision — Dark factory aesthetic
+   with neon-green data terminals
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;400;600;700;900&display=swap');
+
+/* ---- Variables ---- */
+:root {
+  --bg-deep:       #0a0c0e;
+  --bg-panel:      #0f1317;
+  --bg-card:       #141a1f;
+  --border:        #1e2830;
+  --border-bright: #2a3d4a;
+  --neon:          #00f5a0;
+  --neon-dim:      #00b371;
+  --neon-glow:     rgba(0, 245, 160, 0.18);
+  --amber:         #f5a623;
+  --red-alert:     #ff4444;
+  --text-primary:  #d8e8f0;
+  --text-secondary:#5a7a8a;
+  --text-mono:     #8fcfb0;
+  --grid-color:    rgba(0, 245, 160, 0.04);
+}
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: 'Barlow Condensed', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 3rem 1.5rem 5rem;
+  overflow-x: hidden;
+
+  /* Subtle grid pattern */
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Scanline overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.06) 2px,
+    rgba(0,0,0,0.06) 4px
+  );
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ---- Header ---- */
+h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.6rem, 5vw, 3rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  text-align: center;
+  margin-bottom: 0.4rem;
+  line-height: 1.1;
+  animation: fadeSlideDown 0.7s ease both;
+}
+
+h1::before {
+  content: '⬡ ';
+  color: var(--neon);
+  font-size: 0.7em;
+}
+
+h1::after {
+  content: ' ⬡';
+  color: var(--neon);
+  font-size: 0.7em;
+}
+
+/* Sub-label strip under h1 */
+body > h1 + form::before,
+body > h1::after {
+  display: block;
+}
+
+.system-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 2.5rem;
+  animation: fadeSlideDown 0.7s 0.1s ease both;
+}
+
+/* Inject a decorative bar between h1 and form */
+h1 {
+  position: relative;
+  padding-bottom: 1.4rem;
+}
+
+h1::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon), transparent);
+  box-shadow: 0 0 12px var(--neon);
+  font-size: inherit; /* reset override */
+  color: inherit;
+}
+
+/* ---- Form Container ---- */
+form {
+  width: 100%;
+  max-width: 640px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--neon-dim);
+  border-radius: 4px;
+  padding: 2.5rem 2.5rem 2rem;
+  position: relative;
+  box-shadow:
+    0 0 0 1px rgba(0,245,160,0.04),
+    0 8px 40px rgba(0,0,0,0.6),
+    0 0 60px rgba(0,245,160,0.04);
+  animation: fadeSlideUp 0.7s 0.2s ease both;
+
+  /* Corner brackets */
+  background-image:
+    linear-gradient(var(--neon), var(--neon)),
+    linear-gradient(var(--neon), var(--neon)),
+    linear-gradient(var(--neon), var(--neon)),
+    linear-gradient(var(--neon), var(--neon));
+  background-size: 16px 2px, 2px 16px, 16px 2px, 2px 16px;
+  background-position: bottom 0 right 0, bottom 0 right 0, top 0 left 0, top 0 left 0;
+  background-repeat: no-repeat;
+}
+
+/* System tag in top-right */
+form::before {
+  content: 'SYS // PREDICT v2.4';
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.15em;
+  position: absolute;
+  top: 0.9rem;
+  right: 1.2rem;
+}
+
+/* ---- Form Field Groups ---- */
+label {
+  display: block;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 0.4rem;
+  transition: color 0.2s;
+}
+
+/* Each label+input pair wrapped via br → we style the flow */
+form br {
+  display: none; /* hide the <br> breaks */
+}
+
+/* Create spacing between field pairs */
+label + input {
+  display: block;
+}
+
+/* Field wrapper illusion — target every input and give bottom margin */
+input[type="text"] {
+  width: 100%;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border-bright);
+  border-radius: 2px;
+  color: var(--neon);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  padding: 0.65rem 1rem;
+  margin-bottom: 1.4rem;
+  outline: none;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    background 0.25s;
+  caret-color: var(--neon);
+}
+
+input[type="text"]::placeholder {
+  color: var(--border-bright);
+}
+
+input[type="text"]:focus {
+  border-color: var(--neon-dim);
+  border-left-color: var(--neon);
+  background: #0d1a14;
+  box-shadow:
+    0 0 0 1px rgba(0,245,160,0.1),
+    inset 0 0 20px rgba(0,245,160,0.04);
+}
+
+input[type="text"]:focus + label,
+label:has(+ input[type="text"]:focus) {
+  color: var(--neon);
+}
+
+/* ---- Submit Button ---- */
+button[type="submit"] {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.85rem 2rem;
+  background: transparent;
+  border: 2px solid var(--neon-dim);
+  border-radius: 2px;
+  color: var(--neon);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition:
+    color 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+button[type="submit"]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--neon);
+  transform: translateX(-105%);
+  transition: transform 0.35s cubic-bezier(0.77,0,0.18,1);
+  z-index: 0;
+}
+
+button[type="submit"] span,
+button[type="submit"] {
+  position: relative;
+  z-index: 1;
+}
+
+button[type="submit"]:hover {
+  color: var(--bg-deep);
+  border-color: var(--neon);
+  box-shadow: 0 0 30px var(--neon-glow);
+}
+
+button[type="submit"]:hover::before {
+  transform: translateX(0);
+}
+
+button[type="submit"]:active {
+  transform: scale(0.99);
+}
+
+/* Button icon prefix */
+button[type="submit"]::after {
+  content: ' →';
+  font-weight: 300;
+}
+
+/* ---- Prediction Result ---- */
+h2 {
+  width: 100%;
+  max-width: 640px;
+  margin-top: 1.8rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--neon);
+  border-radius: 2px;
+  padding: 1.2rem 1.8rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  box-shadow:
+    0 0 30px rgba(0,245,160,0.06),
+    0 4px 20px rgba(0,0,0,0.4);
+  animation: resultPulse 0.5s ease both;
+  position: relative;
+}
+
+h2::before {
+  content: 'OUTPUT //';
+  display: block;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--neon-dim);
+  margin-bottom: 0.4rem;
+}
+
+h2 span,
+h2 {
+  /* highlight numeric values in neon */
+}
+
+/* Make the prediction value pop */
+h2 {
+  background-image: linear-gradient(135deg, var(--bg-card) 70%, rgba(0,245,160,0.03));
+}
+
+/* ---- Animations ---- */
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(-18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes resultPulse {
+  0%   { opacity: 0; transform: scale(0.97); box-shadow: 0 0 0 rgba(0,245,160,0); }
+  60%  { box-shadow: 0 0 40px rgba(0,245,160,0.2); }
+  100% { opacity: 1; transform: scale(1); box-shadow: 0 0 20px rgba(0,245,160,0.06); }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 520px) {
+  form {
+    padding: 1.8rem 1.2rem 1.5rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+}
